@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ conversation }} · Pulse{% endblock %}
+{% block content %}
+  <h1>{{ conversation }}</h1>
+  <ul class="messages">
+    {% for message in conversation.messages.all %}
+      <li><strong>{{ message.sender.handle }}</strong>: {{ message.body }}</li>
+    {% empty %}<li>No messages yet.</li>{% endfor %}
+  </ul>
+  <form method="post" action="{% url 'messaging:send' conversation.pk %}">
+    {% csrf_token %}
+    <textarea name="body" placeholder="Write a message…"></textarea>
+    <button type="submit">Send</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Followers · Pulse{% endblock %}
+{% block content %}
+  <h1>Followers</h1>
+  <ul>
+    {% for f in follows %}
+      <li><a href="{% url 'profiles:detail' f.follower.username %}">{{ f.follower.handle }}</a></li>
+    {% empty %}<li>No followers yet.</li>{% endfor %}
+  </ul>
+{% endblock %}

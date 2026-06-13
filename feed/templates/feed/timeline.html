@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Timeline · Pulse{% endblock %}
+{% block content %}
+  <h1>Timeline</h1>
+  <ul class="post-list">
+    {% for entry in entries %}
+      <li>{{ entry.post.body }} <small>({{ entry.get_reason_display }})</small></li>
+    {% empty %}<li>Your timeline is empty.</li>{% endfor %}
+  </ul>
+{% endblock %}

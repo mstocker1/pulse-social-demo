@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Messages · Pulse{% endblock %}
+{% block content %}
+  <h1>Messages</h1>
+  <ul class="conversations">
+    {% for conversation in conversations %}
+      <li><a href="{% url 'messaging:conversation' conversation.pk %}">{{ conversation }}</a></li>
+    {% empty %}<li>No conversations yet.</li>{% endfor %}
+  </ul>
+{% endblock %}

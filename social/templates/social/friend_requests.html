@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Friend requests · Pulse{% endblock %}
+{% block content %}
+  <h1>Friend requests</h1>
+  <ul>
+    {% for req in requests %}
+      <li>{{ req.from_user.handle }} wants to connect.</li>
+    {% empty %}<li>No pending requests.</li>{% endfor %}
+  </ul>
+{% endblock %}

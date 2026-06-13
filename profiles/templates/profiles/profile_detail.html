@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.user.handle }} · Pulse{% endblock %}
+{% block content %}
+  <section class="profile-header">
+    <h1>{{ profile.user.display_name|default:profile.user.username }}</h1>
+    <p class="handle">{{ profile.user.handle }}{% if profile.user.is_verified %} ✓{% endif %}</p>
+    {% if profile.bio %}<p class="bio">{{ profile.bio }}</p>{% endif %}
+    {% if profile.location %}<p class="location">📍 {{ profile.location }}</p>{% endif %}
+    <ul class="links">
+      {% for link in profile.links.all %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+    </ul>
+    <p>
+      <a href="{% url 'social:followers' profile.user.username %}">Followers</a> ·
+      <a href="{% url 'social:following' profile.user.username %}">Following</a>
+    </p>
+  </section>
+{% endblock %}

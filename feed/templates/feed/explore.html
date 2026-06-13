@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Explore · Pulse{% endblock %}
+{% block content %}
+  <h1>Explore</h1>
+  <ul class="post-list">
+    {% for post in posts %}
+      <li><a href="{% url 'posts:detail' post.pk %}">{{ post.body }}</a> — ♡ {{ post.like_count }}</li>
+    {% empty %}<li>Nothing trending right now.</li>{% endfor %}
+  </ul>
+{% endblock %}

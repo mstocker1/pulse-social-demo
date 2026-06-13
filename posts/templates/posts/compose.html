@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Compose · Pulse{% endblock %}
+{% block content %}
+  <h1>Compose a post</h1>
+  <form method="post" action="{% url 'posts:compose' %}">
+    {% csrf_token %}
+    <textarea name="body" maxlength="560" placeholder="Share something…"></textarea>
+    <button type="submit">Post</button>
+  </form>
+{% endblock %}

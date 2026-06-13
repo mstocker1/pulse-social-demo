@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Post by {{ post.author.handle }} · Pulse{% endblock %}
+{% block content %}
+  <article class="post">
+    <h2><a href="{% url 'profiles:detail' post.author.username %}">{{ post.author.handle }}</a></h2>
+    <p>{{ post.body }}</p>
+    <p class="meta">♡ {{ post.like_count }} · 💬 {{ post.reply_count }} · ⟳ {{ post.repost_count }}</p>
+  </article>
+  <section class="replies">
+    <h3>Replies</h3>
+    {% for reply in post.replies.all %}
+      <p><strong>{{ reply.author.handle }}</strong>: {{ reply.body }}</p>
+    {% endfor %}
+  </section>
+{% endblock %}

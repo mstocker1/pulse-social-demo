@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}#{{ view.hashtag.tag }} · Pulse{% endblock %}
+{% block content %}
+  <h1>#{{ view.hashtag.tag }}</h1>
+  <ul class="post-list">
+    {% for post in posts %}
+      <li><a href="{% url 'posts:detail' post.pk %}">{{ post.body }}</a></li>
+    {% empty %}
+      <li>No posts with this tag yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
